@@ -129,4 +129,8 @@ func main() {
 
 }
 ```
-
+### Declaration and details of the messageChannel
+```
+// Channel that stores topic and message pairs received from kafka
+var messageChannel chan topicMessagePair
+```
