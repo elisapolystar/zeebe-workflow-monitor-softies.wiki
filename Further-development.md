@@ -2,7 +2,7 @@
 
 * Finished process instances are not marked as inactive when done.
 * Incidents are not marked to their respective process instances when they occur.
-* Fetch for all instances of a single process is not done in the backend. Database and frontend functions exist for this. The request the frontend sends for this is: `{"process-instances": "key"}`
+* Fetch for all instances of a single process is not done in the backend. Database and frontend functions exist for this. The request the frontend sends for this is: `{"process-instances": "key"}`. The other fetches and answers to the frontends requests in the backend can be found from the `reader()` function in the server.go file.
 
 ## Known bugs
 
