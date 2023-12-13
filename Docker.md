@@ -35,3 +35,13 @@ Kafka message queue service. Uses a Bitnami maintained image which receives secu
 Waits for `kafka` service to start and then reads startup script and topic list from disk. The startup script creates topics into the Kafka clusters which are listed on the topic list file. Runs on another instance of the Kafka image which has an internal script for topic creation.
 
 ### `get-kafka-exporter`
+
+Downloads the Kafka exporter plugin and places it into the `exporters` volume for to use by the `zeebe` service. Uses a Busybox image.
+
+### `zeebe`
+
+Image for the Zeebe service. The `exporters` volume is attached to this service which contains the Kafka exporter plugin downloaded by the `get-kafka-exporter` service. Application configuration is also read from host disk. Uses Camunda's Zeebe image.
+
+### `postgres`
+
+PostGreSQL DB service. Reads a `init.sql` file from host disk which initializes the needed database and its tables. Uses a Bitnami maintained image which receives security updates nightly.
