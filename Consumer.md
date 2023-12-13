@@ -4,5 +4,31 @@ The consumer is used to read messages received from kafka. In this case we have 
 
 The messages put to the channel in the Consume() function are read in the listenTmChannel() function in the server.go file. The listenTmChannel() function reads messages from the channel, checks the topic the message came from and creates a struct of the message of corresponding type. The type of the struct can be judged from the topic. The structs are then saved to the database. 
 
+`// Infinite loop that listens to all the topics in the partitionConsumers map
+	// If we get a message, the message and the topic are passed to the channel
+	for {
+		select {
+		case <-signals:
+			fmt.Println("Received termination signal. Closing consumer.")
+			return
+		default:
+			for topic, partitionConsumer := range partitionConsumers {
+				select {
+				// Receive a message from some of the partition consumers
+				case msg := <-partitionConsumer.Messages():
+					// Put the received message and the topic to the channel
+					messageChannel <- topicMessagePair{topic, msg.Value}
+
+				case err := <-partitionConsumer.Errors():
+					fmt.Printf("Error consuming message from topic %s: %v\n", topic, err)
+				default:
+					continue
+				}
+			}
+		}
+
+		// Pause for 0.1 seconds to save cpu usage
+		time.Sleep(100 * time.Millisecond)
+	}`
 
 
