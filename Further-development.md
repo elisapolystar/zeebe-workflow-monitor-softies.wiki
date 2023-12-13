@@ -2,6 +2,7 @@
 
 * Finished process instances are not marked as inactive when done.
 * Incidents are not marked to their respective process instances when they occur.
+* Fetch for all instances of a single process is not done in the backend. Database and frontend functions exist for this.
 
 ## Known bugs
 
