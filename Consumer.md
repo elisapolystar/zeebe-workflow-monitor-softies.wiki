@@ -131,6 +131,12 @@ func main() {
 ```
 ### Declaration and details of the messageChannel
 ```
+// Contains the message from kafka and the topic the message came from
+type topicMessagePair struct {
+	Topic   string
+	Message []byte
+}
+
 // Channel that stores topic and message pairs received from kafka
 var messageChannel chan topicMessagePair
 ```
