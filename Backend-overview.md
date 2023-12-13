@@ -1,1 +1,1 @@
-Init text
+The backend contains two separate components which are the database cleaner and the Kafka topic consumer. The DB cleaner removes older entries from the database and more can be read about it from its dedicated Wiki page. The Kafka topic consumer handles Kafka reading and message propagation to other components. The service named `backend` consists mainly of `Consumer.go` (Kafka topic reader), `DatabaseHandler.go` (DB connections and queries), and `server.go` which handles the communication between the consumer and database and also handles requests from frontend.
