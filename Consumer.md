@@ -115,7 +115,7 @@ func Consume(messageChannel chan<- topicMessagePair) {
 
  ```
 ### Call for the Consume function in the server.go file
-```
+```go
 func main() {
 
 	fmt.Println("Backend started!")
@@ -130,7 +130,7 @@ func main() {
 }
 ```
 ### Declaration and details of the messageChannel
-```
+```go
 // Contains the message from kafka and the topic the message came from
 type topicMessagePair struct {
 	Topic   string
