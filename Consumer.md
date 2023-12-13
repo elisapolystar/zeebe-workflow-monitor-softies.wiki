@@ -114,5 +114,19 @@ func Consume(messageChannel chan<- topicMessagePair) {
 }
 
  ```
-### Call for the Consume function
+### Call for the Consume function in the server.go file
+```
+func main() {
+
+	fmt.Println("Backend started!")
+	// Create a channel where messages from the consumer will be put and read from
+	messageChannel = make(chan topicMessagePair)
+	go Consume(messageChannel)
+	go listenTmChannel()
+	setupRoutes()
+	//Start server and listen port 8000
+	http.ListenAndServe(":8001", nil)
+
+}
+```
 
