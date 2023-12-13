@@ -1,6 +1,7 @@
 ## Missing features
 
 * Finished process instances are not marked as inactive when done.
+* Incidents are not marked to their respective process instances when they occur.
 
 ## Known bugs
 
