@@ -114,4 +114,5 @@ func Consume(messageChannel chan<- topicMessagePair) {
 }
 
  ```
+### Call for the Consume function
 
