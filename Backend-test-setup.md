@@ -10,7 +10,9 @@ The test setup is written with Robot Framework and uses a Python virtual environ
 
 ## Running the tests
 
-For instructions on how to run the tests, see [testing readme](../tree/main/src/test/integration_test).
+The recommended way of running the tests is to use the manually triggerable GitHub Action from this repository. It will start the SUT, run the tests and archive the robot logs.
+
+For instructions on how to run the tests **locally**, see [testing readme](../tree/main/src/test/integration_test).
 
 ## Configuring the tests
 
