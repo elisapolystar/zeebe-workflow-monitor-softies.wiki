@@ -1,1 +1,1 @@
-Init text
+The project is designed to run on top of Docker and can be launched with Docker Compose. The Docker Compose configuration file uses Compose notation 3.6 of Compose V1. Since Compose V2 was released on July 2023, this specification is now somewhat outdated, but we decided to use it since the specifications are backwards compatible with the Docker Engine and were also unsure how widely Compose V2 was still supported at the start of development.
