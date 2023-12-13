@@ -1,5 +1,7 @@
 ## Missing features
 
+* Finished process instances are not marked as inactive when done.
+
 ## Known bugs
 
 ## Missing UI features
