@@ -7,6 +7,8 @@ The application imports the data from Zeebe through Zeebe Kafka Exporter. The ap
 
 * Docker Engine version 18.02.0 or greater
 
+Also recommended are tools to communicate with Zeebe.
+
 ## How to run
 
 On root folder, type `docker compose up` to launch. After the environment is up, you may view to monitor on your web browser at `localhost:3000`.
