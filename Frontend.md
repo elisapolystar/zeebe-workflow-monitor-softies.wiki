@@ -107,4 +107,13 @@ Centralize where messages from backend are handled in frontend code: currently t
 
 In the frontend directory you can find the configuration files. The code is stored in the src folder. In the root of the src folder you can find index file and App component as well as components folder. The components folder contains all the rendered components. The css files for the rendered components are found in the component styles folder. We didn't spend much time on the looks of the frontend by choice and more so focused on the functionalities.
 
+## Improvement/further development
+
+Loading screen/icon: I imagine the frontend might seem kind of unresponsive with big transfers of data when nothing happens until data is received from backend.
+
+Websocket improvements discussed in WebSocket section. 
+
+Search bar/ filtering: for the application to be usable it is going to be needing some kind of search and/or filtering functionalities. We were going to use WebSocket and SQL queries to achieve this before running out of time.
+
+Improved outlook: the outlook of the frontend is quite rough at this point. A bit of css magic wouldnt hurt.
 
