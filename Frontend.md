@@ -117,3 +117,4 @@ Search bar/ filtering: for the application to be usable it is going to be needin
 
 Improved outlook: the outlook of the frontend is quite rough at this point. A bit of css magic wouldnt hurt.
 
+You can find a lot of unimplemented functionalities by going through our figma.
