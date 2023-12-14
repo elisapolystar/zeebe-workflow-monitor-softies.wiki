@@ -4,23 +4,23 @@
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| BpmnProcessId | VARCHAR(50) | |
-| Version | INT | |
-| Resource | TEXT | |
-| Timestamp | BIGINT | |
+| Key | BIGINT | The processes unique key. Known as ProcessDefinitionKey in other tables. |
+| BpmnProcessId | VARCHAR(50) | ID of the process as defined in the BPMN file. |
+| Version | INT | Processes version. |
+| Resource | TEXT | Contains base64 encoded representation of the BPMN file. |
+| Timestamp | BIGINT | Time the process was deployed in UNIX time. |
 
 ### `process_instance`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| ProcessInstanceKey | BIGINT | |
-| PartitionID | BIGINT  | |
-| ProcessDefinitionKey | BIGINT | |
-| BpmnProcessId | VARCHAR(50) | |
-| Version | INT | |
-| Timestamp | BIGINT | |
-| Active | BOOLEAN | |
+| ProcessInstanceKey | BIGINT | Unique key of the process instance.  |
+| PartitionID | BIGINT  | ID of the instances partition. |
+| ProcessDefinitionKey | BIGINT | Key of the process from which the instance was created from. |
+| BpmnProcessId | VARCHAR(50) | ID of the process from which the instance was created from. |
+| Version | INT | Version number of the instance. |
+| Timestamp | BIGINT | Time the instance was created in UNIX time. |
+| Active | BOOLEAN | Value that tells whether the instance is still active. |
 
 ### `variable`
 
