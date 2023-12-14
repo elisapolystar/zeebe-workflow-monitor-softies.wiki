@@ -26,69 +26,69 @@
 
 | Column | Type | Description |
 | --- | --- | --- |
-| PartitionID | BIGINT | |
-| Position | BIGINT  | |
-| Name | VARCHAR(50) | |
-| Value | VARCHAR(50) | |
-| ProcessInstanceKey | BIGINT | |
-| ScopeKey | BIGINT | |
+| PartitionID | BIGINT | ID of the variables Partition |
+| Position | BIGINT  | Variables position. |
+| Name | VARCHAR(50) | Variables name. |
+| Value | VARCHAR(50) | The value of the variable. |
+| ProcessInstanceKey | BIGINT | Key of the instance the variable belongs to. |
+| ScopeKey | BIGINT | The variables scopeKey. |
 
 ### `job`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| Timestamp | BIGINT  | |
-| ProcessInstanceKey | BIGINT | |
-| ElementInstanceKey | BIGINT | |
-| JobType | VARCHAR(50) | |
-| Worker | VARCHAR(50) | |
-| Retries | INT | |
+| Key | BIGINT | Unique key of the job. |
+| Timestamp | BIGINT  | Time the job was created in UNIX time. |
+| ProcessInstanceKey | BIGINT | Key of the instance the job belongs to. |
+| ElementInstanceKey | BIGINT | Key of the element the job belongs to. |
+| JobType | VARCHAR(50) | The type of the job. |
+| Worker | VARCHAR(50) | Name of the job worker. |
+| Retries | INT | How many times the job has been tried. |
 
 ### `incident`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| BpmnProcessId | VARCHAR(50) | |
-| ProcessInstanceKey | BIGINT | |
-| ElementInstanceKey | BIGINT | |
-| JobKey | BIGINT | |
-| ErrorType | VARCHAR(50) | |
-| ErrorMessage | TEXT | |
-| Timestamp | BIGINT | |
+| Key | BIGINT | Unique key of an incident. |
+| BpmnProcessId | VARCHAR(50) | ID of the process the incident belongs to. |
+| ProcessInstanceKey | BIGINT | Key of the instance the incident belongs to. |
+| ElementInstanceKey | BIGINT | Key of the element the incient belongs to. |
+| JobKey | BIGINT | Key of the job the incident occured in. |
+| ErrorType | VARCHAR(50) | The type of the error that occured. |
+| ErrorMessage | TEXT | Error message. |
+| Timestamp | BIGINT | Time the incident occured in UNIX time. |
 
 ### `message`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| Name | VARCHAR(50) | |
-| CorrelationKey | VARCHAR(50) | |
-| MessageId | VARCHAR(50) | |
-| Timestamp | BIGINT | |
+| Key | BIGINT | Unique key of the message |
+| Name | VARCHAR(50) | Name of the message. |
+| CorrelationKey | VARCHAR(50) | The messages correlation key. |
+| MessageId | VARCHAR(50) | The ID of the message. |
+| Timestamp | BIGINT | Time the message was sent in UNIX time. |
 
 ### `timer`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| Timestamp | BIGINT | |
-| ProcessDefinitionKey | BIGINT | |
-| ProcessInstanceKey | BIGINT | |
-| ElementInstanceKey | BIGINT | |
-| TargetElementId | VARCHAR(50) | |
-| Duedate | BIGINT | |
-| Repetitions | BIGINT | |
+| Key | BIGINT | Unique key of the timer. |
+| Timestamp | BIGINT | Time the timer was started in UNIX time. |
+| ProcessDefinitionKey | BIGINT | Key of the process the timer belongs to. |
+| ProcessInstanceKey | BIGINT | Key of the instance the timer belongs to. |
+| ElementInstanceKey | BIGINT | Key of the element the timer belongs to. |
+| TargetElementId | VARCHAR(50) | ID of the element the timer belongs to. |
+| Duedate | BIGINT | Time when timer expires. |
+| Repetitions | BIGINT | How many times the timer is repeated. |
 
 ### `element`
 
 | Column | Type | Description |
 | --- | --- | --- |
-| Key | BIGINT | |
-| ProcessInstanceKey | BIGINT | |
-| ProcessDefinitionKey | BIGINT | |
-| BpmnProcessId | VARCHAR(50) | |
-| ElementId | VARCHAR(50) | |
-| BpmnElementType | VARCHAR(50) | |
-| Intent | VARCHAR(50) | |
+| Key | BIGINT | Unique key of the element |
+| ProcessInstanceKey | BIGINT | Key of the instance the element belongs to. |
+| ProcessDefinitionKey | BIGINT | Key of the process the element belongs to. |
+| BpmnProcessId | VARCHAR(50) | ID of the process the element belongs to. |
+| ElementId | VARCHAR(50) | ID of the element. |
+| BpmnElementType | VARCHAR(50) | The type of the element. |
+| Intent | VARCHAR(50) | The state of the element. ("ELEMENT_ACTIVATING", "ELEMENT_ACTIVATED", "ELEMENT_COMPLETING" for elements in progress and "ELEMENT_COMPLETED", "SEQUENCE_FLOW_TAKEN" for those that are ready) |
