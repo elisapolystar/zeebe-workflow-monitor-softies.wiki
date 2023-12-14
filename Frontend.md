@@ -82,6 +82,16 @@ The incidents component is responsible for the render of incidents view. Inciden
 |:---------:|:---------:|:----------:|
 | { "instance": "processInstanceKey" } | instance | Instanceview | 
 
+### BPMNView
+
+The BPMNView is resposible for the render of a single process, which user chooses by clicking the Process Definition Key in processes view. When the key is clicked, backend sends a message with key, id, version, timestamp, number of instances ans a resource code. The resource code comes as base64 encoded string, and is changed to XML in this view using atob. The xml is then displayed as BPMN using BpmnVisualization library. That library was chosen for the render, because with that an interactive BPMN can be implemented. In BPMNView there is used the interactivity already, making the box info to come while hovering the BPMN. That is not so useful info, but can be utilized when developing more functionalities. That was a test to see how bpmnVisualization works.
+
+In addition of rendering the BPMN, BPMNView also shows Process Definition Key, Version of the process and number of instances the process has. BpmnProcessId is displayed as a header on top of the BPMN.
+
+### Instanceview
+
+The Instanceview is responsible for the render of a single instance, which user chooses by clicking the Process Instance Key in instances view. The display of the BPMN works the same way as in BPMNView. Instanceview also shows the execution path of chosen instance. It is implemented with coloring all the elements green that comes with intent "element_completed" or "sequence_flow_taken". The coloring is done with bpmnVisualization library. This view goes also through all the variables of a single instance and shows the name and value of them.
+
 ### ErrorDisplay
 
 The ErrorDisplay is responsible for the render of error messages received from the backend. Error view only renders the **Error message**. As of now the only error message implemented in the backend is for a missing process (matching process for the Process Definition Key was not found). Frontend is ready for error messages from fetching instances as well. The error data is given to the component as a prop called "errorData". The prop is a string that is then parsed to a JSON before rendering.
@@ -115,6 +125,6 @@ Websocket improvements discussed in WebSocket section.
 
 Search bar/ filtering: for the application to be usable it is going to be needing some kind of search and/or filtering functionalities. We were going to use WebSocket and SQL queries to achieve this before running out of time.
 
-Improved outlook: the outlook of the frontend is quite rough at this point. A bit of css magic wouldnt hurt.
+Improved outlook: the outlook of the frontend is quite rough at this point. A bit of css magic wouldn't hurt.
 
-You can find a lot of unimplemented functionalities by going through our figma.
+You can find a lot of unimplemented functionalities by going through our Figma, which you can find in "missing features" page. There is also listed all the planned features.
