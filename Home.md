@@ -1,5 +1,8 @@
 ## About
 
+Zeebe Workflow Monitor is an application designed for the purpose of visualization of the workflows and monitoring their execution paths on the Zeebe. 
+The application imports the data from Zeebe through Zeebe Kafka Exporter. The application subscribes to the Kafka topics, consumes the data, parses it, and stores it into a database. The data can then be displayed in the React frontend.   
+
 ## Prerequisites
 
 * Docker Engine version 18.02.0 or greater
