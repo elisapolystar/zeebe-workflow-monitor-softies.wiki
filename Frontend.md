@@ -127,4 +127,4 @@ Search bar/ filtering: for the application to be usable it is going to be needin
 
 Improved outlook: the outlook of the frontend is quite rough at this point. A bit of css magic wouldn't hurt.
 
-You can find a lot of unimplemented functionalities by going through our Figma, which you can find in "missing features" page. There is also listed all the planned features.
+You can find a lot of unimplemented functionalities by going through our Figma, which you can find in "further development" page. There is also listed all the planned features that didn't get implemented.
