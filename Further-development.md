@@ -12,6 +12,7 @@
 * Backend doesn’t indicate an error when a non-existing instance is requested, which might lead to confusion in the rare occurrence.
 * Incidents-view’s rows can be misaligned on smaller screens or on high zoom settings.
 * Websocket is not working without using `localhost` within the Docker network and opening an extra port.
+* Foreign key constraints to `process_instance` table can cause a race condition where other elements are dropped from table inserts because their process instance key does not exist yet.
 
 ## Missing UI features
 https://www.figma.com/file/Tm2oeQO6pAq95RDD0E3CmO/Zeebe-workflow-monitor?type=design&node-id=233%3A2&mode=design&t=z15unjN9OFyiqbhA-1
